@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f7f4" />
+    <title>雅思拼写练习</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">IELTS Vocabulary</p>
+          <h1>雅思拼写练习</h1>
+        </div>
+        <button class="icon-btn" id="speakBtn" type="button" aria-label="朗读单词" title="朗读">
+          <span aria-hidden="true">音</span>
+        </button>
+      </header>
+
+      <section class="control-card" aria-label="显示设置">
+        <button class="toggle active" id="meaningToggle" type="button">中文 开</button>
+        <button class="toggle active" id="audioToggle" type="button">音频 开</button>
+        <button class="toggle" id="wordToggle" type="button">完整词 关</button>
+      </section>
+
+      <section class="stats" aria-label="学习进度">
+        <div>
+          <span id="todayCount">0</span>
+          <small>今日完成</small>
+        </div>
+        <div>
+          <span id="streakCount">0</span>
+          <small>连续正确</small>
+        </div>
+        <div>
+          <span id="accuracy">100%</span>
+          <small>正确率</small>
+        </div>
+      </section>
+
+      <section class="study-map" aria-label="字母和章节">
+        <div class="section-title">
+          <span>首字母</span>
+          <strong id="letterSummary">A · 1章</strong>
+        </div>
+        <div class="letter-tabs" id="letterTabs"></div>
+        <div class="section-title chapter-title">
+          <span>章节</span>
+          <strong id="chapterSummary">第 1 章 / 20词</strong>
+        </div>
+        <div class="chapter-tabs" id="chapterTabs"></div>
+      </section>
+
+      <section class="word-card" aria-live="polite">
+        <div class="card-head">
+          <span id="bookName">IELTS · A</span>
+          <span id="progressText">1 / 1</span>
+        </div>
+
+        <p class="meaning" id="meaning">加载中...</p>
+        <p class="hint" id="hint">根据中文释义拼出英文单词</p>
+        <p class="word-reveal" id="wordReveal" hidden></p>
+
+        <div class="letter-row" id="letterRow" aria-label="单词字母进度"></div>
+
+        <label class="answer-box" for="answerInput">
+          <input
+            id="answerInput"
+            type="text"
+            inputmode="latin"
+            autocomplete="off"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            placeholder="输入拼写"
+          />
+        </label>
+
+        <p class="feedback" id="feedback" role="status"></p>
+      </section>
+
+      <section class="actions" aria-label="练习操作">
+        <button id="prevBtn" type="button">上一个</button>
+        <button id="skipBtn" type="button">下一个</button>
+        <button id="checkBtn" type="button" class="primary">检查</button>
+      </section>
+
+      <nav class="mode-tabs" aria-label="练习模式">
+        <button class="active" id="allModeBtn" type="button">全部</button>
+        <button id="resetBtn" type="button">重置</button>
+      </nav>
+    </main>
+
+    <script src="./vocab-english2.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
